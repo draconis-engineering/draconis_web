@@ -8,6 +8,13 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+Before finishing work, run the type check and build:
+
+```
+npm run check
+npm run build
+```
+
 ## Documentation
 
 Full documentation: https://docs.astro.build

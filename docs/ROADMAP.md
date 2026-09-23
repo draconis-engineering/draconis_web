@@ -14,11 +14,13 @@
 
 ## v1.1 — Next
 
-- Volumetric smoke / cloud parallax with `Three.js` (or `motion` + shader) — scroll-linked dragon depth, not just CSS drift
-- Real content collections: `src/content/{docs,blog,projects}.config.ts` + MDX rendering (replace stubs), `content Collections` API
-- Org integration: fetch stars/contributors from GitHub API at build, auto-populate project links
-- View Transitions (`astro:transitions`), OG image generation, `Astro Image` art-direction crop for mobile hero
-- SEO: JSON-LD, RSS, `astro:seo` polish, Lighthouse 95+
+- [x] Hero depth — scroll-linked parallax layers (dragon / dual smoke / HUD grid / content lift, `astro:page-load` safe, `prefers-reduced-motion` aware)
+- [x] Real content collections: `src/content/{docs,blog,projects}` via `glob` loaders + MDX rendering (stubs replaced, projects driven by collection)
+- [ ] Volumetric smoke / cloud rendering with `Three.js` (or shader) — beyond CSS drift + parallax
+- [ ] Org integration: fetch stars/contributors from GitHub API at build, auto-populate project links
+- [x] View Transitions (`ClientRouter`) + mobile nav re-bind on `astro:page-load`
+- [ ] OG image generation, `Astro Image` art-direction crop for mobile hero, RSS
+- [ ] SEO: JSON-LD, `astro:seo` polish, Lighthouse 95+
 
 ## v2.0 — Beyond
 
@@ -32,7 +34,7 @@
 - [x] 404 page (`src/pages/404.astro:1`)
 - [ ] Error page (use 404 as fallback, add 500 if SSR later)
 - [ ] Fill blanks
-- [ ] Downloads page
+- [x] Downloads page (`src/pages/downloads.astro`) — releases via GitHub API (`fetchLatestRelease`), build-from-source fallback
     - [ ] Olympus (Terminal/Analytics Engine) + the training ecosystem
     - [ ] DracoLIX runtime
     - [ ] DragonSuite Desktop ?

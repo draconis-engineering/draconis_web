@@ -1,0 +1,129 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { Download, GitBranch, Terminal, Package, Boxes, Puzzle, Layers, Server } from "lucide-react";
+import { fetchLatestReleases } from "../lib/github";
+
+type Product = {
+  id: string;
+  name: string;
+  kind: string;
+  description: string;
+  repo?: string;
+  note?: string;
+  icon: typeof Download;
+};
+
+const products: Product[] = [
+  { id: "olympus", name: "OLYMPUS", kind: "Terminal / Analytics Engine", description: "The flagship performance system for athletes — engine, terminal and the training ecosystem.", repo: "olympus", icon: Server },
+  { id: "dracolix", name: "DRACOLIX", kind: "HPC / Math Runtime", description: "High-performance numerical computing runtime. The math layer under everything Draconis.", repo: "dracolix", icon: Terminal },
+  { id: "durapy", name: "DURAPY", kind: "Durable Python / Runtime", description: "Durable, typed, fast Python runtime and tooling.", repo: "durapy", icon: Package },
+  { id: "draconiforge", name: "DRACONIFORGE CLI", kind: "Build & Tooling", description: "CLI for scaffolds, builds and developer tooling across the ecosystem.", repo: "draconiforge", icon: Terminal },
+  { id: "draco-aeternus", name: "DRACO AETERNUS", kind: "Asset Pack", description: "Open art, audio and asset packs for projects built with Draconis tooling.", icon: Layers },
+  { id: "draconistml", name: "DRACONISTML", kind: "Parsers / Writers", description: "Parsers and writers for the Draconis markup and data formats.", icon: Puzzle },
+  { id: "dragonsuite", name: "DRAGONSUITE", kind: "Desktop Suite", description: "Desktop companion for the ecosystem — dashboards, editors and local tooling.", icon: Boxes },
+];
+
+function formatBytes(b: number): string {
+  if (!b || b <= 0) return "—";
+  const units = ["B", "KB", "MB", "GB"];
+  let i = 0;
+  let v = b;
+  while (v >= 1024 && i < units.length - 1) { v /= 1024; i++; }
+  return `${v.toFixed(v >= 10 ? 0 : 1)} ${units[i]}`;
+}
+
+const releases = await fetchLatestReleases(products.map(p => p.repo).filter((r): r is string => Boolean(r)));
+const releaseFor = (p: Product) => (p.repo ? releases[p.repo.toLowerCase()] : null) ?? null;
+---}
+<BaseLayout title="Downloads — Draconis Engineering" description="Download Olympus, DracoLIX, DraconisTML, Draco Aeternus and the Draconis tooling ecosystem.">
+  <Header />
+  <main class="pt-[88px] bg-[#070a0c] min-h-[70vh]">
+    <div class="max-w-[1480px] mx-auto px-6 lg:px-8 py-12">
+      <div class="flex items-center gap-3">
+        <span class="w-8 h-[1px] bg-[#c9a86a]"></span>
+        <span class="text-[10px] tracking-[0.22em] font-mono text-[#c9a86a]">DOWNLOADS</span>
+      </div>
+      <h1 class="mt-4 text-[28px] lg:text-[36px] tracking-[0.08em] font-light text-white">SOFTWARE &amp; RELEASES</h1>
+      <p class="mt-3 max-w-[640px] text-[11.5px] leading-[1.8] font-mono text-white/45">Builds are published to GitHub Releases in the open. If a binary isn’t published yet, grab the source and build it — the tree is the source of truth.</p>
+
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {products.map(p => {
+          const release = releaseFor(p);
+          const isLive = Boolean(release);
+          const repoUrl = p.repo ? `https://github.com/draconis-engineering/${p.repo}` : null;
+          const Icon = p.icon;
+          return (
+            <div class="border border-white/10 bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/15 transition p-6 flex flex-col">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 shrink-0 border border-white/10 flex items-center justify-center text-white/50"><Icon size={16} /></div>
+                  <div>
+                    <div class="text-[13px] tracking-[0.14em] font-medium text-white/90">{p.name}</div>
+                    <div class="text-[9px] tracking-[0.2em] font-mono text-white/35 mt-1">{p.kind.toUpperCase()}</div>
+                  </div>
+                </div>
+                <span class={`text-[8px] tracking-[0.16em] font-mono px-2 py-0.5 border ${isLive ? "border-[#34d399]/30 text-[#34d399]/80" : "border-white/10 text-white/30"}`}>
+                  {isLive ? "RELEASED" : repoUrl ? "PENDING" : "SOON"}
+                </span>
+              </div>
+
+              <p class="mt-4 text-[11px] leading-[1.8] font-mono text-white/45">{p.description}</p>
+
+              {isLive && release ? (
+                <div class="mt-5 space-y-2 border-t border-white/[0.06] pt-5">
+                  <div class="flex flex-wrap items-center gap-2 text-[10px] font-mono text-white/40">
+                    <span class="text-[#c9a86a]/80">{release.tag_name}</span>
+                    <span class="text-white/20">·</span>
+                    <span>{new Date(release.published_at).toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "2-digit" })}</span>
+                    <span class="ml-auto"><a href={release.html_url} target="_blank" rel="noopener" class="text-white/50 hover:text-white transition">RELEASE NOTES →</a></span>
+                  </div>
+                  {release.assets.length > 0 ? (
+                    <div class="grid sm:grid-cols-2 gap-1.5">
+                      {release.assets.map(a => (
+                        <a href={a.browser_download_url} download class="group inline-flex items-center gap-2 border border-white/10 bg-white/[0.02] hover:border-[#c9a86a]/40 hover:bg-white/[0.04] px-3 py-2 transition">
+                          <Download size={12} className="text-white/40 group-hover:text-[#c9a86a]" />
+                          <span class="flex-1 min-w-0">
+                            <span class="block text-[10px] font-mono text-white/75 truncate">{a.name}</span>
+                            <span class="block text-[9px] font-mono text-white/30">{formatBytes(a.size)}</span>
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+                  ) : (
+                    <a href={repoUrl} target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-[10px] font-mono text-[#c9a86a]/80 hover:text-[#c9a86a] transition">
+                      <GitBranch size={12} /> GET {release.tag_name} FROM THE TREE →
+                    </a>
+                  )}
+                </div>
+              ) : (
+                <div class="mt-5 border-t border-white/[0.06] pt-5 flex flex-wrap items-center gap-3">
+                  {repoUrl ? (
+                    <>
+                      <span class="text-[9px] tracking-[0.14em] font-mono text-white/25">NO RELEASE YET — BUILD FROM SOURCE</span>
+                      <code class="text-[10px] font-mono text-white/60 bg-white/[0.04] border border-white/10 px-2 py-1 break-all">git clone {repoUrl}.git</code>
+                      <a href={repoUrl} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-[10px] font-mono text-[#c9a86a]/80 hover:text-[#c9a86a] transition"><GitBranch size={12} /> TREE →</a>
+                    </>
+                  ) : (
+                    <span class="text-[9px] tracking-[0.14em] font-mono text-white/25">COMING SOON — IN THE FORGE</span>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      <div class="mt-12 p-6 border border-white/10 bg-white/[0.02] backdrop-blur">
+        <div class="text-[10px] tracking-[0.2em] font-mono text-white/30">SIGNING &amp; SOURCES</div>
+        <p class="mt-2 text-[12px] font-mono text-white/60 max-w-[720px]">All artifacts are published on <a href="https://github.com/draconis-engineering" target="_blank" rel="noopener" class="text-[#c9a86a] hover:text-[#e8d5a8] underline-offset-4 hover:underline">github.com/draconis-engineering</a>. Binaries are checksummed in their release notes; nothing is shipped through third-party mirrors.</p>
+        <div class="flex gap-4 mt-4">
+          <a href="https://github.com/draconis-engineering" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 bg-white text-black text-[11px] tracking-[0.14em] font-mono font-medium hover:bg-zinc-200 transition">OPEN ORGANIZATION →</a>
+          <a href="/projects" class="inline-flex items-center px-4 py-2 border border-white/15 text-white/70 text-[11px] tracking-[0.14em] font-mono hover:border-white/30 hover:text-white transition">VIEW PROJECTS</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

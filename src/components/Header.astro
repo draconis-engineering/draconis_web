@@ -1,7 +1,8 @@
 ---
 const nav = [
-  { label: "HOME", href: "/", active: true },
+  { label: "HOME", href: "/" },
   { label: "PROJECTS", href: "/projects" },
+  { label: "DOWNLOADS", href: "/downloads" },
   { label: "ABOUT", href: "/about" },
   { label: "DOCS", href: "/docs" },
   { label: "BLOG", href: "/blog" },
@@ -34,6 +35,7 @@ const currentPath = Astro.url.pathname;
           return (
             <a 
               href={item.href}
+              transition:name={`nav-${item.label}`}
               class={`relative text-[10px] tracking-[0.2em] font-mono py-2 transition ${isActive ? "text-white" : "text-white/55 hover:text-white/90"}`}
             >
               {item.label}
@@ -60,16 +62,29 @@ const currentPath = Astro.url.pathname;
     <!-- mobile nav -->
     <div id="mobile-nav" class="hidden lg:hidden border-b border-white/10 bg-[#070a0c]/95 backdrop-blur">
       <nav class="flex flex-col py-4">
-        {nav.map(item => (
-          <a href={item.href} class="px-2 py-3 text-[11px] tracking-[0.2em] font-mono text-white/70 hover:text-white border-b border-white/[0.04] last:border-0">{item.label}</a>
-        ))}
+        {nav.map(item => {
+          const isActive = currentPath === item.href || (item.href === "/" && currentPath === "/");
+          return (
+            <a href={item.href} class={`px-2 py-3 text-[11px] tracking-[0.2em] font-mono border-b border-white/[0.04] last:border-0 ${isActive ? "text-white" : "text-white/70 hover:text-white"}`}>{item.label}</a>
+          );
+        })}
       </nav>
     </div>
   </div>
 </header>
 
 <script>
-  const btn = document.getElementById('menu-btn');
-  const navEl = document.getElementById('mobile-nav');
-  btn?.addEventListener('click', () => navEl?.classList.toggle('hidden'));
+  function setupHeader() {
+    const btn = document.getElementById('menu-btn');
+    const navEl = document.getElementById('mobile-nav');
+    if (btn && navEl && !btn.dataset.bound) {
+      btn.dataset.bound = "true";
+      btn.addEventListener('click', () => navEl.classList.toggle('hidden'));
+    }
+    if (navEl && !navEl.classList.contains('hidden') && !navEl.dataset.open) {
+      navEl.classList.add('hidden');
+    }
+  }
+  setupHeader();
+  document.addEventListener('astro:page-load', setupHeader);
 </script>

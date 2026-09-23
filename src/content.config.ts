@@ -1,4 +1,5 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 
 const docs = defineCollection({
@@ -23,4 +24,20 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { docs, blog };
+const projects = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/projects" }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string(),
+    heroSubtitle: z.string().optional(),
+    description: z.string(),
+    accent: z.enum(["gold", "blue", "red", "violet", "emerald", "cyan"]),
+    status: z.string(),
+    repo: z.string(),
+    order: z.number().default(99),
+    hero: z.boolean().default(false),
+    grid: z.boolean().default(true),
+  }),
+});
+
+export const collections = { docs, blog, projects };

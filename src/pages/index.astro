@@ -1,4 +1,5 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
@@ -8,6 +9,13 @@ import { BookOpen, Users } from "lucide-react";
 import { fetchOrgRepos } from "../lib/github";
 const ghMap = await fetchOrgRepos();
 const liveStars = Object.values(ghMap).reduce((a,r) => a + (r.stargazers_count ?? 0), 0);
+const projects = (await getCollection("projects")).sort((a,b) => a.data.order - b.data.order);
+const heroProjects = projects.filter(p => p.data.hero);
+const gridProjects = projects.filter(p => p.data.grid);
+function heroHref(p: (typeof projects)[number]) {
+  const gh = ghMap[p.id.toLowerCase()] ?? ghMap[p.data.repo.toLowerCase()];
+  return gh?.html_url ?? `/projects#${p.id}`;
+}
 ---
 <BaseLayout>
   <div class="relative">
@@ -15,9 +23,9 @@ const liveStars = Object.values(ghMap).reduce((a,r) => a + (r.stargazers_count ?
     <Hero>
       <div slot="cards" class="contents">
         <!-- main 3 featured exactly like concept -->
-        <ProjectCard client:visible title="OLYMPUS" subtitle={"Performance System\nfor Athletes"} accent="gold" href="/projects#olympus" />
-        <ProjectCard client:visible title="DRACOLIX" subtitle={"HPC / Math Platform"} accent="blue" href="/projects#dracolix" />
-        <ProjectCard client:visible title="ICARUS" subtitle={"AI Agent\n& Productivity"} accent="red" href="/projects#icarus" />
+        {heroProjects.map(p => (
+          <ProjectCard client:visible title={p.data.title} subtitle={p.data.heroSubtitle ?? p.data.subtitle} accent={p.data.accent} href={heroHref(p)} />
+        ))}
         <!-- built in open -->
         <div class="hidden lg:flex flex-col justify-end pb-2 pl-6">
           <div class="flex items-center justify-between">
@@ -43,13 +51,10 @@ const liveStars = Object.values(ghMap).reduce((a,r) => a + (r.stargazers_count ?
           <span class="flex-1 h-[1px] bg-white/5 ml-4"></span>
         </div>
 
-        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-          <ProjectCard client:visible title="OLYMPUS" subtitle="Performance System for Athletes — flagship" accent="gold" href="/projects#olympus" status="FLAGSHIP" />
-          <ProjectCard client:visible title="DRAGONQUANT" subtitle="Quant / Trading Platform" accent="emerald" href="/projects#dragonquant" status="ACTIVE" />
-          <ProjectCard client:visible title="DRACONOMICON" subtitle="Knowledge / Second Brain" accent="violet" href="/projects#draconomicon" status="ACTIVE" />
-          <ProjectCard client:visible title="DURAPY" subtitle="Durable Python / Runtime" accent="cyan" href="/projects#durapy" status="ACTIVE" />
-          <ProjectCard client:visible title="ICARUS" subtitle="AI Agent & Productivity" accent="red" href="/projects#icarus" status="ACTIVE" />
-          <ProjectCard client:visible title="DRACONIFORGE" subtitle="Build & Tooling Platform" accent="blue" href="/projects#draconiforge" status="INCUBATOR" />
+<div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          {gridProjects.map(p => (
+            <ProjectCard client:visible title={p.data.title} subtitle={p.data.subtitle} accent={p.data.accent} href={`/projects#${p.id}`} status={p.data.status} />
+          ))}
         </div>
 
         <div class="mt-10 flex flex-wrap gap-3">

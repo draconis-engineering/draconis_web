@@ -2,29 +2,36 @@
 import { Image } from "astro:assets";
 import dragonSrc from "../assets/dragon-hero.png";
 ---
-<section class="relative min-h-[100vh] w-full overflow-hidden bg-[#05070a] flex flex-col">
+<section class="relative min-h-[100vh] w-full overflow-hidden bg-[#05070a] flex flex-col" data-hero>
   <!-- dragon background -->
   <div class="absolute inset-0">
-    <Image
-      src={dragonSrc}
-      alt="Draconis dragon — Chinese dragon illustration"
-      widths={[640, 1024, 1600, 2400]}
-      sizes="100vw"
-      formats={["webp", "avif"]}
-      loading="eager"
-      fetchpriority="high"
-      class="w-full h-full object-cover object-[58%_18%] lg:object-[center_20%] scale-[1.02]"
-    />
+    <div data-hero-dragon class="absolute inset-0 will-change-transform">
+      <Image
+        src={dragonSrc}
+        alt="Draconis dragon — Chinese dragon illustration"
+        widths={[640, 1024, 1600, 2400]}
+        sizes="100vw"
+        format="avif"
+        loading="eager"
+        fetchpriority="high"
+        class="w-full h-full object-cover object-[58%_18%] lg:object-[center_20%] scale-[1.04]"
+      />
+    </div>
     <!-- cinematic washes -->
     <div class="absolute inset-0 bg-gradient-to-b from-[#05070a]/55 via-transparent to-[#05070a]"></div>
     <div class="absolute inset-0 bg-gradient-to-r from-[#05070a]/85 via-[#05070a]/35 to-transparent lg:via-[#05070a]/15"></div>
     <div class="absolute inset-0 bg-[#05070a]/10 mix-blend-soft-light"></div>
-    <!-- v1.0 cheap smoke / fog drift layers -->
-    <div class="absolute inset-0 opacity-[0.18] pointer-events-none" style="background: radial-gradient(ellipse 900px 400px at 70% 78%, rgba(255,255,255,0.22), transparent 65%), radial-gradient(ellipse 600px 300px at 20% 85%, rgba(201,168,106,0.12), transparent 60%); filter: blur(18px); animation: drift 24s ease-in-out infinite alternate;"></div>
+    <!-- volumetric-style smoke / fog drift layers (CSS drift + scroll parallax) -->
+    <div data-hero-smoke-a class="absolute inset-0 will-change-transform">
+      <div class="absolute inset-0 opacity-[0.18] pointer-events-none" style="background: radial-gradient(ellipse 900px 400px at 70% 78%, rgba(255,255,255,0.22), transparent 65%), radial-gradient(ellipse 600px 300px at 20% 85%, rgba(201,168,106,0.12), transparent 60%); filter: blur(18px); animation: drift 24s ease-in-out infinite alternate;"></div>
+    </div>
+    <div data-hero-smoke-b class="absolute inset-0 will-change-transform">
+      <div class="absolute inset-0 opacity-[0.12] pointer-events-none" style="background: radial-gradient(ellipse 1100px 500px at 30% 20%, rgba(120,140,160,0.16), transparent 62%), radial-gradient(ellipse 700px 380px at 80% 40%, rgba(201,168,106,0.08), transparent 60%); filter: blur(26px); animation: drift-reverse 32s ease-in-out infinite alternate;"></div>
+    </div>
     <!-- vignette -->
     <div class="absolute inset-0" style="box-shadow: inset 0 0 220px rgba(0,0,0,0.85), inset 0 0 80px rgba(0,0,0,0.6)"></div>
     <!-- grid HUD faint -->
-    <div class="absolute inset-0 opacity-[0.04]" style="background-image: linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px); background-size: 120px 120px;"></div>
+    <div data-hero-grid class="absolute inset-0 opacity-[0.04] will-change-transform" style="background-image: linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px); background-size: 120px 120px;"></div>
   </div>
 
   <!-- left coordinates hud -->
@@ -64,7 +71,7 @@ import dragonSrc from "../assets/dragon-hero.png";
   <div class="absolute hidden lg:block left-[52%] right-[8%] top-[142px] h-[1px] bg-white/[0.06] z-10"></div>
 
   <!-- hero content -->
-  <div class="relative z-20 max-w-[1480px] mx-auto w-full px-6 lg:px-8 flex-1 flex flex-col justify-center pt-[88px] pb-[200px] lg:pb-[220px]">
+  <div data-hero-content class="relative z-20 max-w-[1480px] mx-auto w-full px-6 lg:px-8 flex-1 flex flex-col justify-center pt-[88px] pb-[200px] lg:pb-[220px] will-change-transform">
     <div class="max-w-[560px] mt-10 lg:mt-16">
       <!-- eyebrow -->
       <div class="flex items-center gap-3">
@@ -105,10 +112,65 @@ import dragonSrc from "../assets/dragon-hero.png";
     </div>
   </div>
 
-  <style>
+  <style is:global>
     @keyframes drift {
-      0% { transform: translateX(0) translateY(0); }
-      100% { transform: translateX(-18px) translateY(-10px); }
+      0% { transform: translateX(0) translateY(0) scale(1); }
+      100% { transform: translateX(-18px) translateY(-10px) scale(1.04); }
+    }
+    @keyframes drift-reverse {
+      0% { transform: translateX(0) translateY(0) scale(1.06); }
+      100% { transform: translateX(14px) translateY(8px) scale(1.02); }
     }
   </style>
 </section>
+
+<script>
+  let bound = false;
+  let ticking = false;
+
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+
+  function update() {
+    ticking = false;
+    const section = document.querySelector<HTMLElement>("[data-hero]");
+    if (!section) return;
+    if (reduced?.matches) return;
+
+    const rect = section.getBoundingClientRect();
+    const h = section.offsetHeight || 1;
+    // 0 → hero filling viewport, 1 → fully scrolled past
+    const p = Math.min(Math.max(-rect.top / h, 0), 1);
+
+    const dragon = section.querySelector<HTMLElement>("[data-hero-dragon]");
+    if (dragon) dragon.style.transform = `translate3d(0, ${p * 5}%, 0) scale(${1.04 + p * 0.06})`;
+
+    const smokeA = section.querySelector<HTMLElement>("[data-hero-smoke-a]");
+    if (smokeA) smokeA.style.transform = `translate3d(0, ${p * 7}%, 0)`;
+
+    const smokeB = section.querySelector<HTMLElement>("[data-hero-smoke-b]");
+    if (smokeB) smokeB.style.transform = `translate3d(0, ${p * 4}%, 0)`;
+
+    const grid = section.querySelector<HTMLElement>("[data-hero-grid]");
+    if (grid) grid.style.transform = `translate3d(0, ${p * 12}%, 0)`;
+
+    const content = section.querySelector<HTMLElement>("[data-hero-content]");
+    if (content) content.style.transform = `translate3d(0, ${p * -8}%, 0)`;
+  }
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }
+
+  function init() {
+    if (!bound) {
+      bound = true;
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+    requestAnimationFrame(update);
+  }
+
+  document.addEventListener("astro:page-load", init);
+  init();
+</script>
