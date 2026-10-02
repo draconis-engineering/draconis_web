@@ -26,7 +26,7 @@ export default function ProjectCard({ title, subtitle, accent, href = "/projects
       <div className={`absolute top-0 left-12 right-8 h-[1px] ${a.line} opacity-60 group-hover:opacity-100 transition`} />
       {/* background glow */}
       <div className={`absolute inset-0 bg-gradient-to-br ${a.glow} to-transparent opacity-0 group-hover:opacity-100 transition`} />
-      
+
       {/* left visual */}
       <div className="w-[88px] shrink-0 relative overflow-hidden bg-black/20 flex items-center justify-center">
         {/* placeholder wireframe vibe */}
