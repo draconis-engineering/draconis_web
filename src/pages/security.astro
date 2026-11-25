@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { repoUrl } from "../lib/github";
+
+const email = "stordalamundgard@gmail.com";
+const subject = encodeURIComponent("DuraPy security report");
+const contactEmail = "contact@draconis-engineering.com";
+---
+<BaseLayout title="Security — Draconis Engineering" description="DuraPy security policy: supported versions and its published private reporting channel.">
+  <Header />
+  <main class="shell py-16 lg:py-20 pt-32">
+    <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Security</p>
+    <h1 class="mt-4 text-4xl lg:text-5xl font-medium tracking-tight">Report privately.</h1>
+    <p class="lede">
+      Vulnerabilities should not be disclosed in a public issue or pull request. Use the
+      channel below, include a reproducible report, and allow a fix to be coordinated before
+      public disclosure.
+    </p>
+
+    <div class="practice-grid">
+      <section class="panel" aria-labelledby="channel-title">
+        <h2 id="channel-title">Reporting channel</h2>
+        <p>
+          For DuraPy, use the address published in its security policy. Do not paste
+          vulnerability details into a public issue.
+        </p>
+        <p class="mt-4">
+          <a class="text-link font-mono text-sm" href={`mailto:${email}?subject=${subject}`}>{email}</a>
+        </p>
+        <p class="mt-4 font-mono text-xs text-[var(--faint)]">
+          For private evaluation, licensing or integration questions, use
+          <a class="text-link" href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+        </p>
+      </section>
+
+      <section class="panel" aria-labelledby="versions-title">
+        <h2 id="versions-title">Supported versions</h2>
+        <ul class="panel-list">
+          <li><span>DuraPy 1.0.x</span><span>Supported</span></li>
+          <li><span>DuraPy below 1.0</span><span>Not supported</span></li>
+          <li><span>DracoLIX</span><span>See repository policy</span></li>
+        </ul>
+        <p class="mt-4 font-mono text-xs text-[var(--faint)]">
+          The DracoLIX repository has a SECURITY.md file but no published version table or
+          reporting address. Open a non-sensitive issue asking for a private channel; do
+          not include the vulnerability.
+        </p>
+      </section>
+
+      <section class="panel" aria-labelledby="process-title">
+        <h2 id="process-title">Process</h2>
+        <p>
+          For DuraPy, the published policy states acknowledgement within 48 hours, ongoing
+          progress updates, and coordinated disclosure after a fix is released.
+        </p>
+        <p class="mt-4">
+          <a class="text-link font-mono text-sm" href={`${repoUrl("durapy")}/blob/main/.github/SECURITY.md`} target="_blank" rel="noopener">DuraPy security policy ↗</a>
+        </p>
+      </section>
+    </div>
+
+    <section class="mt-14" aria-labelledby="include-title">
+      <h2 class="text-2xl font-medium" id="include-title">Include in a report</h2>
+      <ol class="dossier-list">
+        <li>Description and potential impact</li>
+        <li>Steps to reproduce, or a proof of concept</li>
+        <li>Exact product version, operating system and configuration</li>
+      </ol>
+    </section>
+
+    <div class="mt-12 border-t border-[var(--line)] pt-8">
+      <a class="btn btn-primary" href="/contact/">Other questions</a>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

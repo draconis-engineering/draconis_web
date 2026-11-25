@@ -1,11 +1,10 @@
 ---
-title: "DRACONIFORGE"
-subtitle: "Build & Tooling Platform"
-description: "Forge for builds, templates and developer tooling. Early stage."
-accent: blue
-status: INCUBATOR
-repo: draconiforge
-order: 6
-hero: false
-grid: true
+title: "DraconiForge"
+category: "Build & developer tooling"
+summary: "Builds, templates and tooling for the Draconis stack."
+description: "Under active development. No stable release yet."
+maturity: development
+note: "In development"
+repo: "draconiforge"
+order: 4
 ---

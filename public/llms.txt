@@ -1,21 +1,28 @@
 # Draconis Engineering
 
-> Engineering software for a higher standard. Open-source tools for athletes, engineers and thinkers who push the limits — in every direction.
+> A small engineering practice in Bergen, Norway, building runtime systems and developer tooling. DracoLIX and DuraPy have stable releases. Olympus and DraconiForge are in development. DragonQuant and Draconomicon are postponed. Icarus is discontinued.
+
+## Software register
+
+- DracoLIX: stable release — https://github.com/draconis-engineering/dracolix
+- DuraPy: stable release — https://github.com/draconis-engineering/durapy
+- Olympus: in development — https://github.com/draconis-engineering/olympus
+- DraconiForge: in development — https://github.com/draconis-engineering/draconiforge
+- DragonQuant: postponed — https://github.com/draconis-engineering/draconomics
+- Draconomicon: postponed — https://github.com/draconis-engineering/draconomicon
+- Icarus: discontinued — no public repository
 
 ## Site
-- Home: https://www.draconis-engineering.com/
-- Projects: https://www.draconis-engineering.com/projects/
-- Docs: https://www.draconis-engineering.com/docs/
-- Blog: https://www.draconis-engineering.com/blog/
-- About: https://www.draconis-engineering.com/about/
-- Privacy: https://www.draconis-engineering.com/privacy/
 
-## Code
-- GitHub: https://github.com/draconis-engineering
-- Flagship: Olympus — https://github.com/draconis-engineering/olympus
-- Ecosystem: dracoLIX, durapy, draconomicon, draconiforge, draconomics (DragonQuant), draconis_web
-
-## Notes
-- Built in Norway (60.3913° N 5.3221° E — Lillehammer)
-- Markdown/MDX content in src/content/{docs,blog}
-- Sitemap: https://www.draconis-engineering.com/sitemap-index.xml
+- Product briefs: /products/
+- DracoLIX brief: /products/dracolix/
+- DuraPy brief: /products/durapy/
+- Software register: /projects/
+- Downloads and releases: /downloads/
+- Practice: /about/
+- Documentation: /docs/
+- Evaluation checklist: /docs/evaluation/
+- Contact: /contact/
+- Private evaluation/licensing/integration contact: contact@draconis-engineering.com
+- Security: /security/
+- Blog: /blog/

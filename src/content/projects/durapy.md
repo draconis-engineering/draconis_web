@@ -1,11 +1,10 @@
 ---
-title: "DURAPY"
-subtitle: "Durable Python / Runtime"
-description: "Durable, typed, fast Python runtime and tooling."
-accent: cyan
-status: ACTIVE
-repo: durapy
-order: 4
-hero: false
-grid: true
+title: "DuraPy"
+category: "Python toolbox & tooling"
+summary: "Durable, typed Python toolbox for STEM workflows."
+description: "Stable release. Published alongside DracoLIX as the maintained Python-side tooling in the stack."
+maturity: stable
+note: "Released"
+repo: "durapy"
+order: 2
 ---

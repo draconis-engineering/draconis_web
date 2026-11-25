@@ -1,0 +1,109 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { repoUrl } from "../lib/github";
+
+const products = [
+  { name: "DracoLIX", repo: "dracolix" },
+  { name: "DuraPy", repo: "durapy" },
+];
+const issueUrl = (repo: string, title: string, body: string) =>
+  `${repoUrl(repo)}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+const securityEmail = "stordalamundgard@gmail.com";
+const privateEmail = "contact@draconis-engineering.com";
+const privateMailto = `mailto:${privateEmail}?subject=${encodeURIComponent("Evaluation request")}&body=${encodeURIComponent("Product:\nVersion:\nEnvironment:\nWorkload:\nLicense constraint:\nQuestion:")}`;
+---
+<BaseLayout title="Contact — Draconis Engineering" description="Technical evaluation, licensing questions and product-specific security reporting guidance.">
+  <Header />
+  <main class="shell py-16 lg:py-20 pt-32">
+    <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Contact</p>
+    <h1 class="mt-4 text-4xl lg:text-5xl font-medium tracking-tight">Start with a concrete question.</h1>
+    <p class="lede">
+      There is no sales form and no invented support promise. Technical questions go to the
+      public issue tracker for the product. Licensing, integration constraints and private
+      evaluation questions go to contact@draconis-engineering.com. Security reports use
+      the channel on the security page.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href={privateMailto}>Email contact@draconis-engineering.com</a>
+      <a class="btn btn-outline" href="/products/">Choose a product</a>
+    </div>
+
+    <div class="practice-grid">
+      <section class="panel" aria-labelledby="technical-title">
+        <h2 id="technical-title">Technical evaluation</h2>
+        <p>Open an issue in the repository for the system you are evaluating. Include the version, environment and workload.</p>
+        <ul class="panel-list">
+          {products.map((p) => (
+            <li>
+              <span>{p.name}</span>
+              <a href={`${repoUrl(p.repo)}/issues/new`} target="_blank" rel="noopener">New issue ↗</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="panel" aria-labelledby="license-title">
+        <h2 id="license-title">Private evaluation</h2>
+        <p>Licensing, integration constraints and private evaluation questions go to contact@draconis-engineering.com. Technical bugs still belong in the tracker; security reports belong on the <a href="/security/">security page</a>.</p>
+        <ul class="panel-list">
+          <li>
+            <span>Private email</span>
+            <a href={privateMailto}>contact@draconis-engineering.com</a>
+          </li>
+          <li>
+            <span>DracoLIX</span>
+            <a href={issueUrl("dracolix", "Licensing question: DracoLIX", "Product: DracoLIX\nDeployment context:\nGPL-3.0-or-later constraint:\nQuestion:")} target="_blank" rel="noopener">Ask ↗</a>
+          </li>
+          <li>
+            <span>DuraPy</span>
+            <a href={issueUrl("durapy", "Licensing question: DuraPy", "Product: DuraPy\nDeployment context:\nGPL-3.0 constraint:\nQuestion:")} target="_blank" rel="noopener">Ask ↗</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="panel" aria-labelledby="security-title">
+        <h2 id="security-title">Security report</h2>
+        <p>Do not open a public issue for a vulnerability. Use the address published in the DuraPy security policy.</p>
+        <ul class="panel-list">
+          <li>
+            <span>Email</span>
+            <a href={`mailto:${securityEmail}?subject=DuraPy%20security%20report`}>{securityEmail}</a>
+          </li>
+          <li>
+            <span>Policy</span>
+            <a href="/security/">Read the policy →</a>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="mt-14" aria-labelledby="include-title">
+      <h2 class="text-2xl font-medium" id="include-title">What to include</h2>
+      <p class="lede">A short, specific report gets a useful answer faster.</p>
+      <ol class="dossier-list">
+        <li>Product and exact version tag</li>
+        <li>Operating system, compiler or Python version</li>
+        <li>The workload or calculation you are trying to run</li>
+        <li>Expected result versus observed result</li>
+        <li>Whether the product's license fits your distribution model</li>
+      </ol>
+    </section>
+
+    <section class="mt-14 border-t border-[var(--line)] pt-8" aria-labelledby="response-title">
+      <h2 class="text-2xl font-medium" id="response-title">Response expectations</h2>
+      <p class="lede">
+        DuraPy security reports are acknowledged within 48 hours under the published
+        DuraPy security policy. General technical questions are handled as public issues;
+        private evaluation requests go to contact@draconis-engineering.com. There is no
+        formal response-time commitment for general or private evaluation requests.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href="/products/">Evaluate the products</a>
+        <a class="btn btn-outline" href="/docs/evaluation/">Evaluation checklist</a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

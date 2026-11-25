@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Maturity from "./Maturity.astro";
+import { repoUrl } from "../lib/github";
+
+interface Props {
+  entries: CollectionEntry<"projects">[];
+  detailed?: boolean;
+}
+const { entries, detailed = false } = Astro.props;
+---
+<div class="register">
+  <div class="register-head" aria-hidden="true">
+    <span>System</span>
+    <span>Status</span>
+    <span>What it does</span>
+    <span>Links</span>
+  </div>
+  {entries.map((entry) => {
+    const discontinued = entry.data.maturity === "discontinued";
+    const source = discontinued ? "https://github.com/draconis-engineering" : repoUrl(entry.data.repo);
+    const sourceLabel = discontinued ? "Organization" : "Source";
+    return (
+      <article id={entry.id} class:list={["register-row", detailed && "register-row-detailed"]}>
+        <div class="register-name">
+          <h3>{entry.data.title}</h3>
+          <span class="register-category">{entry.data.category}</span>
+        </div>
+        <div class="register-status"><Maturity value={entry.data.maturity} /></div>
+        <div class="register-summary">
+          <p>{entry.data.summary}</p>
+          {detailed && (
+            <p class="register-description">
+              {entry.data.description}{entry.data.note ? ` ${entry.data.note}.` : ""}
+            </p>
+          )}
+        </div>
+        <div class="register-links">
+          <a href={source} target="_blank" rel="noopener" aria-label={`${sourceLabel} for ${entry.data.title} on GitHub (opens in a new tab)`}>{sourceLabel} <span aria-hidden="true">↗</span></a>
+          {entry.data.maturity === "stable" && <a href={`/products/${entry.id}/`}>Product</a>}
+          {(entry.data.maturity === "stable" || entry.data.maturity === "development") && <a href="/downloads/">Downloads</a>}
+          {!detailed && <a href={`/projects#${entry.id}`}>Detail</a>}
+        </div>
+      </article>
+    );
+  })}
+</div>

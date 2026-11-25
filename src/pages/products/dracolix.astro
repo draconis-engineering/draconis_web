@@ -1,0 +1,118 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import Maturity from "../../components/Maturity.astro";
+import { fetchLatestRelease, repoUrl } from "../../lib/github";
+
+const release = await fetchLatestRelease("dracolix");
+const source = repoUrl("dracolix");
+const issueBody = `Product: DracoLIX\nVersion: ${release?.tag_name ?? "latest"}\nEnvironment:\nWorkload:\nQuestion:`;
+const issueUrl = `${source}/issues/new?title=${encodeURIComponent("DracoLIX evaluation question")}&body=${encodeURIComponent(issueBody)}`;
+---
+<BaseLayout title="DracoLIX — Product brief — Draconis Engineering" description="Product brief for DracoLIX: scope, compatibility, license, evidence and an evaluation path.">
+  <Header />
+  <main class="shell py-16 lg:py-20 pt-32">
+    <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Product brief / 01</p>
+    <h1 class="mt-4 text-4xl lg:text-5xl font-medium tracking-tight">DracoLIX.</h1>
+    <p class="lede">
+      A native C++ numerical core with Python bindings, for teams that want to control
+      memory layout and dtypes instead of inheriting them from another runtime.
+    </p>
+
+    <div class="dossier">
+      <div class="dossier-main">
+        <section aria-labelledby="scope-title">
+          <h2 class="dossier-step" id="scope-title"><span>01</span> What it does</h2>
+          <p>
+            DracoLIX provides its own array and dtype system on top of a C++ core. The
+            Python interface exposes array construction, matrix and vector operations,
+            norms, decompositions, sparse matrices, solvers and numerical utilities.
+          </p>
+          <ul class="dossier-list">
+            <li>Native dtypes including f32/f64, integer widths and complex c64/c128</li>
+            <li>Matmul, matvec, dot, norms, LU, QR, Cholesky, eigen and SVD</li>
+            <li>CSR/CSC sparse matrices with conjugate-gradient solves</li>
+            <li>Optional Fortran backend; SIMD and parallel kernels are runtime-dispatched</li>
+            <li>No NumPy runtime dependency; buffer-protocol interop is an optional extra</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="limits-title">
+          <h2 class="dossier-step" id="limits-title"><span>02</span> Current scope</h2>
+          <p>
+            The project README describes DracoLIX as early-stage and experimental. Current
+            strength is matrix and linear-algebra work. Julia is available through a C ABI,
+            while first-class Julia ergonomics remain in progress. GPU and distributed HPC
+            are roadmap items, not current capabilities.
+          </p>
+          <div class="callout">
+            <strong>Read this before adopting.</strong> The repository states the gap between
+            the long-term architecture and the implemented surface. We would rather you see
+            that distinction here than discover it during evaluation.
+          </div>
+        </section>
+
+        <section aria-labelledby="verify-title">
+          <h2 class="dossier-step" id="verify-title"><span>03</span> Verify it yourself</h2>
+          <p>Install the package, run a small workload, then run the published benchmarks.</p>
+          <pre class="code-block"><code>pip install dracolix[numpy]
+
+import dracolix as dlx
+
+A = dlx.array([[1.0, 2.0], [3.0, 4.0]], dtype=dlx.f64)
+B = dlx.array([[5.0, 6.0], [7.0, 8.0]], dtype=dlx.f64)
+C = A @ B</code></pre>
+          <p class="mt-4">
+            The repository contains C++ and Python benchmark sources, a performance report,
+            a changelog and a test suite. Use those artifacts to judge fitness for your
+            workload rather than relying on a marketing claim.
+          </p>
+        </section>
+
+        <section aria-labelledby="evidence-title">
+          <h2 class="dossier-step" id="evidence-title"><span>04</span> Evidence</h2>
+          <ul class="dossier-list">
+            <li><a href={source} target="_blank" rel="noopener">Source repository ↗</a></li>
+            <li><a href={`${source}/releases`} target="_blank" rel="noopener">Versioned releases ↗</a></li>
+            <li><a href={`${source}/blob/main/CHANGELOG.md`} target="_blank" rel="noopener">Changelog ↗</a></li>
+            <li><a href={`${source}/blob/main/docs/perf-report-02102026.md`} target="_blank" rel="noopener">Performance report ↗</a></li>
+            <li><a href={`${source}/tree/main/benchmarks`} target="_blank" rel="noopener">Benchmark sources ↗</a></li>
+            <li><a href={`${source}/blob/main/.github/SECURITY.md`} target="_blank" rel="noopener">Security policy ↗</a></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="next-title">
+          <h2 class="dossier-step" id="next-title"><span>05</span> License and next step</h2>
+          <p>
+            DracoLIX is GPL-3.0-or-later. If that license fits your deployment, the fastest
+            path is to run the snippet above and open an issue with your workload and result.
+            If the license is the blocker, say so in the issue and we can discuss the
+            constraint before you invest in an integration.
+          </p>
+          <a class="btn btn-primary mt-5" href={issueUrl} target="_blank" rel="noopener">Open an evaluation question <span aria-hidden="true">↗</span></a>
+        </section>
+      </div>
+
+      <aside class="dossier-side" aria-label="Product facts">
+        <p class="font-mono text-xs text-[var(--faint)]">Evaluation card</p>
+        <div class="mt-3"><Maturity value="stable" /></div>
+        <dl class="spec-list">
+          <div><dt>Latest release</dt><dd>{release?.tag_name ?? "See GitHub"}</dd></div>
+          <div><dt>Core</dt><dd>C++</dd></div>
+          <div><dt>Python API</dt><dd>nanobind</dd></div>
+          <div><dt>Python versions</dt><dd>3.10–3.15</dd></div>
+          <div><dt>Runtime deps</dt><dd>None</dd></div>
+          <div><dt>NumPy interop</dt><dd>Optional extra</dd></div>
+          <div><dt>License</dt><dd>GPL-3.0-or-later</dd></div>
+          <div><dt>Author</dt><dd>Simon Stordal Amundgård</dd></div>
+        </dl>
+        {release && (
+          <a class="btn btn-outline mt-5 w-full justify-center" href={release.tarball_url}>Source archive ↗</a>
+        )}
+        <a class="text-link font-mono text-xs mt-4 inline-block" href="/contact/">Prefer a private question? →</a>
+      </aside>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,35 +1,32 @@
 ---
 title: "Architecture"
-description: "How the ecosystem fits together — Olympus, Dracolix, Icarus, and the forge."
+description: "How the Draconis systems and this website are organized."
 order: 2
 tag: "CORE"
 ---
 
 # Architecture
 
-The Draconis stack is **static-first, open-source, high-performance**.
+The Draconis stack is small and split by role.
+
+- **DracoLIX** — numerical runtime and math libraries. Stable release.
+- **DuraPy** — typed Python toolbox for STEM workflows. Stable release.
+- **Olympus** — performance system for athletes and coaches. In development.
+- **DraconiForge** — build and developer tooling. In development.
+
+DragonQuant and Draconomicon are postponed. Icarus is discontinued. All seven systems,
+including their current status, are listed in the [software register](/projects/).
+
+## This website
 
 ```
-dragon-hero.png (optimized via astro:assets)
-  ↓
-Hero.astro + ProjectCard islands (React)
-  ↓
-Content collections (docs/blog via glob loader)
-  ↓
-GitHub Pages (static) — draconis-engineering.com
+dragon-hero.png → optimized with astro:assets
+Astro pages → MDX content collections (docs, blog, projects)
+Release data → GitHub API, fetched at build time
+Deployment → GitHub Pages via GitHub Actions
 ```
 
-## Projects
+## Adding a documentation page
 
-- **OLYMPUS** — `gold` accent, flagship performance system for athletes.
-- **DRACOLIX** — `blue` HPC / math platform.
-- **ICARUS** — `red` AI agent & productivity.
-- **DragonQuant / Draconomicon / DuraPy / DraconiForge** — active/incubator.
-
-All live at [github.com/draconis-engineering](https://github.com/draconis-engineering).
-
-## Adding a page
-
-Create `src/content/docs/<section>/my-page.mdx` with frontmatter, push — Astro generates `/docs/<section>/my-page`.
-
-No extra routing needed.
+Create `src/content/docs/<section>/my-page.mdx` with frontmatter, then push. Astro
+generates the route automatically; no extra routing code is needed.

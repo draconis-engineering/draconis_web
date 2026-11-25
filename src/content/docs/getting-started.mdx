@@ -1,44 +1,36 @@
 ---
 title: "Getting Started"
-description: "Install, configure, and run the Draconis ecosystem."
+description: "Install DracoLIX and DuraPy from their stable releases, or build from source."
 order: 1
 tag: "BASICS"
 ---
 
 # Getting Started
 
-Welcome to **Draconis Engineering**. All docs are Markdown/MDX — edit in `src/content/docs/` and push, GitHub Actions rebuilds the site.
+Two Draconis systems have stable releases: **DracoLIX**, the numerical runtime, and
+**DuraPy**, the typed Python toolbox for STEM workflows. Olympus and DraconiForge are in
+development; DragonQuant and Draconomicon are postponed; Icarus is discontinued.
 
-## Install
+## Install from a release
+
+Each stable release has version notes and downloadable source archives on GitHub:
+
+- [DracoLIX releases](https://github.com/draconis-engineering/dracolix/releases)
+- [DuraPy releases](https://github.com/draconis-engineering/durapy/releases)
+
+Check the notes attached to a version for installation steps. Binary artifacts and
+checksums are not published yet.
+
+## Build from source
 
 ```bash
-# example — replace with your real package
-git clone https://github.com/draconis-engineering/olympus
-cd olympus
-npm install
+git clone https://github.com/draconis-engineering/dracolix
+cd dracolix
+# follow the build steps in the repository README
 ```
 
-## Structure
+## About these docs
 
-- `src/content/docs/` — this folder. Each `.mdx` is a page.
-- `src/content/blog/` — engineering journal posts.
-- `astro.config.mjs:site` → `https://draconis-engineering.com`
-
-Add a file like `src/content/docs/olympus/api.mdx` and it appears at `/docs/olympus/api` automatically.
-
-## Writing docs
-
-Frontmatter controls the sidebar:
-
-```yaml
----
-title: "My New Page"
-description: "Short blurb for listings"
-order: 2
-tag: "OLYMPUS"
----
-```
-
-Use normal Markdown, plus components. Prose is styled in the layout.
-
-> Next: see [Architecture](/docs/architecture)
+This documentation is MDX in `src/content/docs/`. Each file becomes a page at
+`/docs/<slug>` when the site is built. Release information on the downloads page is
+read from the GitHub API at build time.

@@ -2,25 +2,70 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import SoftwareRegister from "../components/SoftwareRegister.astro";
+import { getCollection } from "astro:content";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 ---
-<BaseLayout title="About — Draconis Engineering">
+<BaseLayout title="Practice — Draconis Engineering" description="A small engineering practice in Bergen working on numerical runtimes, Python tooling and developer infrastructure.">
   <Header />
-  <main class="pt-[88px] bg-[#070a0c] min-h-[70vh]">
-    <div class="max-w-[1480px] mx-auto px-6 lg:px-8 py-12">
-      <div class="flex items-center gap-3"><span class="w-8 h-[1px] bg-[#c9a86a]"></span><span class="text-[10px] tracking-[0.22em] font-mono text-[#c9a86a]">ABOUT</span></div>
-      <h1 class="mt-4 text-[28px] lg:text-[36px] tracking-[0.08em] font-light text-white">DRACONIS ENGINEERING</h1>
-      <p class="mt-1 text-[10px] tracking-[0.3em] font-mono text-white/30">SOFTWARE × ENGINEERING × PERFORMANCE</p>
-      <div class="mt-8 max-w-[720px] space-y-4 text-[13px] leading-[1.9] text-white/60">
-        <p>We are a small, focused engineering group building open-source software for a higher standard. Athletes, engineers and thinkers who want to push the limits — in every direction.</p>
-        <p><strong class="text-white/80 font-medium">Philosophy:</strong> performance, openness, correctness. No black boxes. Built in the open, measured, documented.</p>
-        <p class="font-mono text-[11px] text-white/35 border-l border-[#c9a86a]/30 pl-4">Coordinates 60.3913° N 5.3221° E — Bergen, Norway.</p>
+  <main>
+    <div class="shell py-16 lg:py-20 pt-32">
+      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Practice</p>
+      <h1 class="mt-4 text-4xl lg:text-5xl font-medium tracking-tight">A small engineering practice.</h1>
+      <p class="lede">
+        Draconis Engineering works on runtime systems, numerical tooling and developer
+        infrastructure. We publish what is stable, show what is in development, and
+        record what is paused or stopped.
+      </p>
+
+      <section class="mt-12" aria-labelledby="focus-title">
+        <h2 class="text-2xl font-medium" id="focus-title">Where the work goes</h2>
+        <div class="practice-grid">
+          <div class="panel">
+            <h3>Numerical runtimes</h3>
+            <p>DracoLIX is the numerical layer of the stack and has a stable release.</p>
+          </div>
+          <div class="panel">
+            <h3>Python tooling</h3>
+            <p>DuraPy is a durable, typed Python toolbox for STEM workflows. Stable release.</p>
+          </div>
+          <div class="panel">
+            <h3>Performance systems</h3>
+            <p>Olympus is in development toward its first stable release. DraconiForge is build and developer tooling, also in development.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-14" aria-labelledby="register-title">
+        <h2 class="text-2xl font-medium" id="register-title">Where everything stands</h2>
+        <p class="lede">The register includes postponed and discontinued systems so the status of past work is unambiguous.</p>
+        <SoftwareRegister entries={projects} />
+      </section>
+
+      <section class="mt-14" aria-labelledby="working-title">
+        <h2 class="text-2xl font-medium" id="working-title">How we work</h2>
+        <div class="practice-grid">
+          <div class="panel">
+            <h3>Readable before reliable</h3>
+            <p>Active systems have public source. You can read the code before you decide whether to depend on it.</p>
+          </div>
+          <div class="panel">
+            <h3>Versions, not moving targets</h3>
+            <p>Stable work gets a version tag and release notes. Development work is labelled as such.</p>
+          </div>
+          <div class="panel">
+            <h3>Narrow scope</h3>
+            <p>We keep a short list of systems. Work that is paused or dropped is recorded, not quietly forgotten.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="mt-14 flex flex-wrap gap-3 border-t border-[var(--line)] pt-8">
+        <a class="btn btn-primary" href="/products/">Evaluate the products</a>
+        <a class="btn btn-outline" href="/projects/">Software register</a>
+        <a class="text-link font-mono text-sm" href="/contact/">Ask a question →</a>
       </div>
-      <div class="mt-8 grid md:grid-cols-3 gap-4 max-w-[720px]">
-        <div class="p-4 border border-white/10 bg-white/[0.02]"><div class="text-[10px] tracking-[0.2em] font-mono text-white/40">INNOVATION</div><p class="mt-2 text-[12px] text-white/50 leading-relaxed">Research-driven, not demo-driven.</p></div>
-        <div class="p-4 border border-white/10 bg-white/[0.02]"><div class="text-[10px] tracking-[0.2em] font-mono text-white/40">PERFORMANCE</div><p class="mt-2 text-[12px] text-white/50 leading-relaxed">Fast, lean, benchmarked.</p></div>
-        <div class="p-4 border border-white/10 bg-white/[0.02]"><div class="text-[10px] tracking-[0.2em] font-mono text-white/40">OPEN SOURCE</div><p class="mt-2 text-[12px] text-white/50 leading-relaxed">GitHub is source of truth.</p></div>
-      </div>
-      <a href="/projects" class="inline-flex mt-8 text-[11px] tracking-[0.16em] font-mono text-[#c9a86a] hover:text-[#e8d5a8]">EXPLORE PROJECTS →</a>
     </div>
   </main>
   <Footer />

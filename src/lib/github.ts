@@ -35,6 +35,8 @@ export type ReleaseInfo = {
   name: string | null;
   html_url: string;
   published_at: string;
+  tarball_url: string;
+  zipball_url: string;
   assets: ReleaseAsset[];
 };
 
@@ -88,6 +90,8 @@ export async function fetchLatestRelease(repo: string): Promise<ReleaseInfo | nu
       name: r.name ?? null,
       html_url: r.html_url,
       published_at: r.published_at,
+      tarball_url: r.tarball_url,
+      zipball_url: r.zipball_url,
       assets: (r.assets ?? []).map((a: ReleaseAsset) => ({
         name: a.name,
         size: a.size,
@@ -107,4 +111,8 @@ export async function fetchLatestReleases(repos: string[]): Promise<Record<strin
 
 export function resolveRepoKey(projectId: string): string {
   return (REPO_ALIAS[projectId.toLowerCase()] ?? projectId).toLowerCase();
+}
+
+export function repoUrl(projectId: string): string {
+  return `https://github.com/${ORG}/${resolveRepoKey(projectId)}`;
 }

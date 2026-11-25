@@ -1,12 +1,10 @@
 ---
-title: "OLYMPUS"
-subtitle: "Performance System for Athletes — flagship"
-heroSubtitle: "Performance System\nfor Athletes"
-description: "Our flagship. Performance system for athletes, coaches and engineers who measure everything."
-accent: gold
-status: FLAGSHIP
-repo: olympus
-order: 1
-hero: true
-grid: true
+title: "Olympus"
+category: "Athlete performance system"
+summary: "Training and performance system for athletes and coaches."
+description: "Under active development. The first stable release is being prepared; the work is visible in the public repository."
+maturity: development
+note: "Stable release in preparation"
+repo: "olympus"
+order: 3
 ---

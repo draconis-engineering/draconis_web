@@ -1,0 +1,47 @@
+---
+title: "Evaluation checklist"
+description: "A short, evidence-first checklist for assessing DracoLIX and DuraPy."
+tag: "EVALUATION"
+order: 3
+---
+
+# Evaluation checklist
+
+Use this checklist before adopting a Draconis system. Each item points to public evidence so
+you can form your own judgement without a sales call.
+
+## 1. Confirm the scope
+
+Read the [product briefs](/products/) first. DracoLIX is early-stage and strongest in matrix and
+linear-algebra work; DuraPy has broad domain coverage that is still growing. Both product
+briefs state what is implemented and what is only planned.
+
+## 2. Pin a version
+
+Use a tagged release from the repository, not the default branch. Source archives are linked
+from every product brief and from [Downloads](/downloads/). Read the changelog for the version
+you intend to deploy.
+
+## 3. Run your workload
+
+Run the snippet in the product brief with your own data and environment. For DracoLIX, check
+the published performance report and benchmark sources. For DuraPy, run the domain function
+you need and inspect its typed output. Record expected versus observed results.
+
+## 4. Check the license
+
+DracoLIX is GPL-3.0-or-later. DuraPy is GPL-3.0. If that conflicts with your distribution
+model, raise the constraint before integration work. Use the [contact page](/contact/) to find
+the right prefilled issue for each product.
+
+## 5. Check the security posture
+
+DuraPy's published security policy marks `1.0.x` as supported and earlier versions as
+unsupported. DuraPy vulnerabilities are reported privately and acknowledged within 48 hours. See
+[Security](/security/) for the channel and version table.
+
+## 6. Ask a concrete question
+
+Include the product, exact version, operating system, runtime version, workload, expected
+result, observed result, and whether the license fits. Public technical questions belong in
+the product's GitHub issue tracker; links are on [Contact](/contact/).

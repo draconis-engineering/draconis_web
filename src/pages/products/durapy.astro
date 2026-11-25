@@ -1,0 +1,119 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import Maturity from "../../components/Maturity.astro";
+import { fetchLatestRelease, repoUrl } from "../../lib/github";
+
+const release = await fetchLatestRelease("durapy");
+const source = repoUrl("durapy");
+const issueBody = `Product: DuraPy\nVersion: ${release?.tag_name ?? "latest"}\nPython: \nWorkload:\nQuestion:`;
+const issueUrl = `${source}/issues/new?title=${encodeURIComponent("DuraPy evaluation question")}&body=${encodeURIComponent(issueBody)}`;
+---
+<BaseLayout title="DuraPy — Product brief — Draconis Engineering" description="Product brief for DuraPy: scope, compatibility, license, evidence and an evaluation path.">
+  <Header />
+  <main class="shell py-16 lg:py-20 pt-32">
+    <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Product brief / 02</p>
+    <h1 class="mt-4 text-4xl lg:text-5xl font-medium tracking-tight">DuraPy.</h1>
+    <p class="lede">
+      A typed Python toolbox for scientific and engineering workflows, with dimensional
+      quantities, domain modules and a terminal REPL for exploring the API.
+    </p>
+
+    <div class="dossier">
+      <div class="dossier-main">
+        <section aria-labelledby="scope-title">
+          <h2 class="dossier-step" id="scope-title"><span>01</span> What it does</h2>
+          <p>
+            DuraPy groups reusable scientific primitives under one API. It covers unit-aware
+            quantities and a set of domain facades rather than presenting a single monolithic
+            math module.
+          </p>
+          <ul class="dossier-list">
+            <li>Typed Quantity, Unit, Dimension and Constant primitives</li>
+            <li>Algebra, geometry, coordinates, trigonometry and number theory</li>
+            <li>Classical, modern and astrophysics helpers</li>
+            <li>Chemistry: periodic table, formulas, stoichiometry and reactions</li>
+            <li>Electronics: component models, MNA circuit solver and AC/RLC analysis</li>
+            <li>Aerospace, robotics, bioinformatics, ML utilities and crypto primitives</li>
+            <li>Interactive REPL with completion, history and introspection</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="limits-title">
+          <h2 class="dossier-step" id="limits-title"><span>02</span> Current scope</h2>
+          <p>
+            Domain coverage is broad and still growing. The changelog tracks what changed
+            between versions and what remains open in the TODO list. Linear algebra was
+            removed from the in-tree package in 1.0.1.3; use NumPy or DracoLIX for that layer.
+          </p>
+          <div class="callout">
+            <strong>Check the version you intend to deploy.</strong> The published security
+            policy supports the 1.0.x line. Earlier versions are not listed as supported for
+            security updates.
+          </div>
+        </section>
+
+        <section aria-labelledby="verify-title">
+          <h2 class="dossier-step" id="verify-title"><span>03</span> Verify it yourself</h2>
+          <p>Install from PyPI, run a small calculation, then open the REPL to inspect the API.</p>
+          <pre class="code-block"><code>pip install durapy
+
+from durapy.uniphys.classical import mechanics, thermodynamics
+
+print(mechanics.torque(0.3, 50))
+P, V, n, T = thermodynamics.ideal_gas_law(V=0.022414, n=1.0, T=273.15)
+print(f"STP pressure: &#123;P:.2f&#125; Pa")
+
+durapy</code></pre>
+          <p class="mt-4">
+            The repository includes runnable examples, a changelog, a TODO list, a pytest
+            suite and a security policy. Use those before deciding whether the current
+            surface fits your workflow.
+          </p>
+        </section>
+
+        <section aria-labelledby="evidence-title">
+          <h2 class="dossier-step" id="evidence-title"><span>04</span> Evidence</h2>
+          <ul class="dossier-list">
+            <li><a href={source} target="_blank" rel="noopener">Source repository ↗</a></li>
+            <li><a href={`${source}/releases`} target="_blank" rel="noopener">Versioned releases ↗</a></li>
+            <li><a href={`${source}/blob/main/docs/CHANGELOG.md`} target="_blank" rel="noopener">Changelog ↗</a></li>
+            <li><a href={`${source}/blob/main/docs/TODO.md`} target="_blank" rel="noopener">Known gaps ↗</a></li>
+            <li><a href={`${source}/tree/main/examples`} target="_blank" rel="noopener">Examples ↗</a></li>
+            <li><a href={`${source}/blob/main/.github/SECURITY.md`} target="_blank" rel="noopener">Security policy ↗</a></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="next-title">
+          <h2 class="dossier-step" id="next-title"><span>05</span> License and next step</h2>
+          <p>
+            DuraPy is GPL-3.0. If that fits your deployment, install it and open an issue
+            with the calculation you need and the result you got. If it does not fit, raise
+            that constraint in the same place so we can discuss it before integration work
+            begins.
+          </p>
+          <a class="btn btn-primary mt-5" href={issueUrl} target="_blank" rel="noopener">Open an evaluation question <span aria-hidden="true">↗</span></a>
+        </section>
+      </div>
+
+      <aside class="dossier-side" aria-label="Product facts">
+        <p class="font-mono text-xs text-[var(--faint)]">Evaluation card</p>
+        <div class="mt-3"><Maturity value="stable" /></div>
+        <dl class="spec-list">
+          <div><dt>Latest release</dt><dd>{release?.tag_name ?? "See GitHub"}</dd></div>
+          <div><dt>Install</dt><dd>pip install durapy</dd></div>
+          <div><dt>Python</dt><dd>3.11+</dd></div>
+          <div><dt>Type support</dt><dd>py.typed marker</dd></div>
+          <div><dt>Security line</dt><dd>1.0.x</dd></div>
+          <div><dt>License</dt><dd>GPL-3.0</dd></div>
+        </dl>
+        {release && (
+          <a class="btn btn-outline mt-5 w-full justify-center" href={release.tarball_url}>Source archive ↗</a>
+        )}
+        <a class="text-link font-mono text-xs mt-4 inline-block" href="/contact/">Prefer a private question? →</a>
+      </aside>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,16 @@
+---
+type Maturity = "stable" | "development" | "paused" | "discontinued";
+interface Props {
+  value: Maturity;
+}
+const { value } = Astro.props;
+const labels: Record<Maturity, string> = {
+  stable: "Stable release",
+  development: "In development",
+  paused: "Postponed",
+  discontinued: "Discontinued",
+};
+---
+<span class={`status status-${value}`}>
+  <span class="status-dot" aria-hidden="true"></span>{labels[value]}
+</span>
