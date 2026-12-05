@@ -7,11 +7,10 @@ interface Props {
   description?: string;
 }
 const {
-  title = "Draconis Engineering — Runtime systems and developer tooling",
-  description = "Draconis Engineering is a small engineering practice building numerical runtimes and developer tooling. DracoLIX and DuraPy have stable releases; Olympus and DraconiForge are in development.",
+  title = "Draconis Engineering — Numerical and Python tools for engineering work",
+  description = "DracoLIX is a C++ numerical core with Python bindings. DuraPy is a typed Python toolbox for STEM workflows. Versioned releases, public source, clear licensing.",
 } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const ogImage = new URL("/dragon-hero.png", Astro.site ?? "https://draconis-engineering.com").href;
 ---
 <!doctype html>
 <html lang="en">
@@ -23,18 +22,16 @@ const ogImage = new URL("/dragon-hero.png", Astro.site ?? "https://draconis-engi
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
-    <meta name="theme-color" content="#070a0c" />
+    <meta name="theme-color" content="#050607" />
     <meta name="robots" content="index, follow" />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content={ogImage} />
     <meta property="og:site_name" content="Draconis Engineering" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="sitemap" href="/sitemap-index.xml" />

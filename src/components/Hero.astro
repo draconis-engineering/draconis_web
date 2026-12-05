@@ -1,83 +1,37 @@
 ---
-import { Image } from "astro:assets";
-import dragonSrc from "../assets/dragon-hero.png";
 ---
-<section class="hero" data-hero>
-  <div class="hero-visual">
-    <div data-hero-dragon class="absolute inset-0 will-change-transform">
-      <Image
-        src={dragonSrc}
-        alt=""
-        widths={[640, 1024, 1600, 2400]}
-        sizes="(min-width: 64rem) 60vw, 100vw"
-        format="avif"
-        loading="eager"
-        fetchpriority="high"
-        class="w-full h-full object-cover object-center scale-105"
-      />
-    </div>
-  </div>
-  <div class="hero-wash"></div>
-
+<section class="hero">
   <div class="shell hero-copy">
-    <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Draconis Engineering · Bergen, Norway</p>
+    <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Draconis Engineering</p>
     <h1 class="hero-title">
-      <span>Runtime systems.</span>
-      <span>Developer tooling.</span>
-      <span class="accent">Clear status.</span>
+      <span>Numerical and Python tools</span>
+      <span class="accent">for engineering work.</span>
     </h1>
     <p class="hero-lede">
-      We are a small engineering practice. DracoLIX and DuraPy have stable releases.
-      Olympus and DraconiForge are in development. Work that is paused or stopped is
-      marked as such.
+      DracoLIX is a C++ numerical core with Python bindings. DuraPy is a typed Python
+      toolbox for STEM workflows. Versioned releases, public source, clear licenses.
     </p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="/products/">Evaluate the products <span aria-hidden="true">→</span></a>
-      <a class="btn btn-outline" href="/projects/">Software register</a>
-      <a class="text-link font-mono text-sm" href="/contact/">Ask a question →</a>
+      <a class="btn btn-primary" href="/products/">Evaluate products <span aria-hidden="true">→</span></a>
+      <a class="btn btn-outline" href="https://github.com/draconis-engineering" target="_blank" rel="noopener" aria-label="View source on GitHub (opens in a new tab)">View source <span aria-hidden="true">↗</span></a>
     </div>
-    <p class="hero-index">
-      <span>2 stable releases</span>
-      <span>2 in development</span>
-      <span>2 postponed</span>
-      <span>1 discontinued</span>
-    </p>
+    <div class="hero-proof" role="group" aria-label="Key facts">
+      <div class="hero-proof-item">
+        <span class="hero-proof-value">2</span>
+        <span class="hero-proof-label">Stable products</span>
+      </div>
+      <div class="hero-proof-item">
+        <span class="hero-proof-value">Public</span>
+        <span class="hero-proof-label">Source on GitHub</span>
+      </div>
+      <div class="hero-proof-item">
+        <span class="hero-proof-value">GPL</span>
+        <span class="hero-proof-label">Clear licensing</span>
+      </div>
+      <div class="hero-proof-item">
+        <span class="hero-proof-value">Bergen</span>
+        <span class="hero-proof-label">Norway</span>
+      </div>
+    </div>
   </div>
 </section>
-
-<script>
-  let bound = false;
-  let ticking = false;
-  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-
-  function update() {
-    ticking = false;
-    const section = document.querySelector<HTMLElement>("[data-hero]");
-    if (!section || reduced?.matches) return;
-
-    const rect = section.getBoundingClientRect();
-    const h = section.offsetHeight || 1;
-    const p = Math.min(Math.max(-rect.top / h, 0), 1);
-    const dragon = section.querySelector<HTMLElement>("[data-hero-dragon]");
-    if (dragon) {
-      dragon.style.transform = `translate3d(0, ${p * 2}%, 0) scale(${1.05 + p * 0.03})`;
-    }
-  }
-
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(update);
-  }
-
-  function init() {
-    if (!bound) {
-      bound = true;
-      window.addEventListener("scroll", onScroll, { passive: true });
-    }
-    requestAnimationFrame(update);
-  }
-
-  document.addEventListener("astro:page-load", init);
-  init();
-</script>

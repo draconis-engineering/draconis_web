@@ -9,9 +9,9 @@ const nav = [
 const normalize = (path: string) => path.replace(/\/$/, "") || "/";
 const currentPath = normalize(Astro.url.pathname);
 ---
-<header class="absolute top-0 inset-x-0 z-30">
+<header class="site-header">
   <div class="shell">
-    <div class="flex items-center justify-between h-[72px] border-b border-[var(--line-soft)]">
+    <div class="flex items-center justify-between h-[72px]">
       <a href="/" class="flex items-center gap-3" aria-label="Draconis Engineering — home">
         <svg viewBox="0 0 32 32" class="w-8 h-8" fill="none" aria-hidden="true">
           <path d="M6 6 L14 6 L20 12 L14 16 L20 20 L14 26 L6 26 Z" stroke="currentColor" stroke-width="1.5" />

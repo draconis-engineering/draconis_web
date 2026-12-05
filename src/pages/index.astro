@@ -16,22 +16,38 @@ const releases = await fetchLatestReleases(stable.map((p) => p.data.repo));
   <main>
     <Hero />
 
-    <section class="section" aria-labelledby="register-title">
+    <section class="section" aria-labelledby="products-title">
       <div class="shell">
         <div class="section-head">
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>01 / Software register</p>
-          <h2 class="section-title" id="register-title">Every system, with its status attached.</h2>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>01 / Products</p>
+          <h2 class="section-title" id="products-title">Built for real workloads.</h2>
           <p class="lede">
-            Two systems have stable releases. Two are in development. Two are postponed,
-            and one is discontinued. The list below is the same one we use internally.
+            Two stable products you can evaluate today. Read the scope, check the source,
+            and run them against your own problem.
           </p>
         </div>
 
-        <SoftwareRegister entries={projects} />
-
-        <p class="mt-8">
-          <a class="text-link font-mono text-sm" href="/projects/">Full register with details →</a>
-        </p>
+        <div class="product-grid">
+          {stable.map((p) => {
+            const release = releases[p.data.repo.toLowerCase()] ?? null;
+            return (
+              <article class="product-brief">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <p class="font-mono text-xs text-[var(--faint)]">{p.data.category}</p>
+                    <h3 class="mt-2 text-2xl font-medium">{p.data.title}</h3>
+                  </div>
+                  <span class="font-mono text-xs text-[var(--muted)]">{release?.tag_name ?? "Stable"}</span>
+                </div>
+                <p class="mt-5">{p.data.summary}</p>
+                <div class="mt-6 flex flex-wrap gap-3">
+                  <a class="btn btn-primary" href={`/products/${p.id}/`}>Read brief</a>
+                  <a class="btn btn-outline" href={repoUrl(p.data.repo)} target="_blank" rel="noopener" aria-label={`${p.data.title} source on GitHub (opens in a new tab)`}>Source <span aria-hidden="true">↗</span></a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
 
@@ -79,43 +95,37 @@ const releases = await fetchLatestReleases(stable.map((p) => p.data.repo));
       </div>
     </section>
 
-    <section class="section" aria-labelledby="practice-title">
+    <section class="section" aria-labelledby="register-title">
       <div class="shell">
         <div class="section-head">
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>03 / How we work</p>
-          <h2 class="section-title" id="practice-title">Small scope, explicit status.</h2>
-          <p class="lede">We keep a short list of systems and say plainly where each one stands.</p>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>03 / Software register</p>
+          <h2 class="section-title" id="register-title">A small catalog. No mystery.</h2>
+          <p class="lede">
+            Stable, in development, postponed and discontinued work is listed in one place.
+            If we paused it or stopped it, it stays visible.
+          </p>
         </div>
 
-        <div class="practice-grid">
-          <div class="panel">
-            <h3>Versioned releases</h3>
-            <p>Stable work is published with a version tag and release notes. No silent updates.</p>
-          </div>
-          <div class="panel">
-            <h3>Public source</h3>
-            <p>Active systems live in the Draconis Engineering organization on GitHub. Read the code before you rely on it.</p>
-          </div>
-          <div class="panel">
-            <h3>Honest lifecycle</h3>
-            <p>Stable, in development, postponed and discontinued are recorded in the register — not hidden behind a roadmap.</p>
-          </div>
-        </div>
+        <SoftwareRegister entries={projects} />
+
+        <p class="mt-8">
+          <a class="text-link font-mono text-sm" href="/projects/">Full register with details →</a>
+        </p>
       </div>
     </section>
 
     <section class="engagement shell" aria-labelledby="engagement-title">
       <div>
-        <h2 id="engagement-title">Have a system that needs engineering?</h2>
+        <h2 id="engagement-title">Have a workload to evaluate?</h2>
         <p>
-          We work on runtime design, numerical tooling and developer infrastructure.
-          The fastest way to start is a concrete question about the workload you need
-          to run and the constraints you have.
+          Bring a concrete problem, environment and constraint. We will tell you plainly
+          whether DracoLIX or DuraPy fits — and where it does not.
         </p>
+        <p class="mt-4 font-mono text-xs text-[var(--faint)]">Draconis Engineering · Bergen, Norway</p>
       </div>
       <div class="flex flex-wrap gap-3">
-        <a class="btn btn-primary" href="/contact/">Ask a question <span aria-hidden="true">→</span></a>
-        <a class="btn btn-outline" href="/products/">Evaluate the products</a>
+        <a class="btn btn-primary" href="/contact/">Start an evaluation <span aria-hidden="true">→</span></a>
+        <a class="btn btn-outline" href="/products/">Product briefs</a>
       </div>
     </section>
   </main>
