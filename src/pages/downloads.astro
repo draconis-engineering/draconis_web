@@ -101,12 +101,12 @@ const releases = await fetchLatestReleases(projects.map((p) => p.data.repo));
       <div class="mt-12 border-t border-[var(--line)] pt-8">
         <h2 class="text-xl font-medium">Release integrity</h2>
         <p class="lede">
-          GitHub generates a source archive for every release. Check the notes attached
-          to each version for installation steps. Binary artifacts and checksums are not
-          published yet.
+          Every release is published on GitHub with version tags, release notes, and
+          binary assets. Checksums (.sha256 sidecars) are attached to each release so
+          you can verify the download before installing.
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a class="btn btn-primary" href="https://github.com/draconis-engineering" target="_blank" rel="noopener">GitHub organization <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-primary" href="https://github.com/draconis-engineering/olympus/releases" target="_blank" rel="noopener">Olympus releases ↗</a>
           <a class="btn btn-outline" href="/projects/">Software register</a>
         </div>
       </div>
